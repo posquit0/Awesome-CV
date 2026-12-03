@@ -33,6 +33,7 @@ jobs:
           - 'latex/cv/**'
           - 'latex/resume/**'
           - 'latex/shared/**'
+          - 'latex/variants/**'
           - 'latex/profile.png'
           - 'awesome-cv.cls'
 
@@ -50,17 +51,17 @@ jobs:
         apt install --yes curl unzip
 
     - name: Compile
-      run: ./build.sh latex/cv/cv.tex latex/cv/cv-dotnet.tex latex/resume/resume.tex latex/resume/resume-dotnet.tex
+      run: ./build.sh latex/cv/cv-ai.tex latex/cv/cv-dotnet.tex latex/resume/resume-ai.tex latex/resume/resume-dotnet.tex
 
     - uses: actions/upload-artifact@v6
       with:
-        name: cv-pdf
-        path: compiled/cv.pdf
+        name: cv-ai-pdf
+        path: compiled/cv-ai.pdf
 
     - uses: actions/upload-artifact@v6
       with:
-        name: resume-pdf
-        path: compiled/resume.pdf
+        name: resume-ai-pdf
+        path: compiled/resume-ai.pdf
 
     - uses: actions/upload-artifact@v6
       with:
@@ -76,8 +77,8 @@ jobs:
       with:
         name: compiled
         path: |
-          compiled/cv.pdf
-          compiled/resume.pdf
+          compiled/cv-ai.pdf
+          compiled/resume-ai.pdf
           compiled/cv-dotnet.pdf
           compiled/resume-dotnet.pdf
         if-no-files-found: error
@@ -136,10 +137,10 @@ jobs:
 
           | Variant | Résumé | CV |
           | --- | --- | --- |
-          | AI | [resume.pdf](https://github.com/${{ github.repository }}/releases/latest/download/resume.pdf) | [cv.pdf](https://github.com/${{ github.repository }}/releases/latest/download/cv.pdf) |
+          | AI | [resume-ai.pdf](https://github.com/${{ github.repository }}/releases/latest/download/resume-ai.pdf) | [cv-ai.pdf](https://github.com/${{ github.repository }}/releases/latest/download/cv-ai.pdf) |
           | .NET & AI | [resume-dotnet.pdf](https://github.com/${{ github.repository }}/releases/latest/download/resume-dotnet.pdf) | [cv-dotnet.pdf](https://github.com/${{ github.repository }}/releases/latest/download/cv-dotnet.pdf) |
         files: |
-          release-files/cv.pdf
-          release-files/resume.pdf
+          release-files/cv-ai.pdf
+          release-files/resume-ai.pdf
           release-files/cv-dotnet.pdf
           release-files/resume-dotnet.pdf

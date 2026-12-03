@@ -126,8 +126,8 @@ make
 
 **Build specific document:**
 ```bash
-make resume.pdf
-make cv.pdf
+make resume-ai.pdf
+make cv-ai.pdf
 make coverletter.pdf
 ```
 
@@ -142,10 +142,10 @@ If you prefer to compile manually:
 
 ```bash
 # For CV
-xelatex -output-directory=compiled latex/cv/cv.tex
+xelatex -output-directory=compiled latex/cv/cv-ai.tex
 
 # For Resume
-xelatex -output-directory=compiled latex/resume/resume.tex
+xelatex -output-directory=compiled latex/resume/resume-ai.tex
 
 # For Cover Letter
 xelatex -output-directory=compiled latex/coverletter/coverletter.tex
@@ -408,7 +408,7 @@ More content here.
 1. Open `latex/shared/experience.tex`
 2. Add a new `\cventry` block before `\end{cventries}`
 3. Fill in the 5 parameters: position, company, location, dates, description
-4. Compile: `make cv.pdf` or `make resume.pdf`
+4. Compile: `make cv-ai.pdf` or `make resume-ai.pdf`
 
 ### Task 2: Update Skills
 
@@ -437,7 +437,7 @@ More content here.
 
 1. Edit `latex/resume/resume.tex` to include only desired sections from `latex/shared/`
 2. Add summary section (resume-specific)
-3. Compile: `make resume.pdf`
+3. Compile: `make resume-ai.pdf`
 
 ---
 

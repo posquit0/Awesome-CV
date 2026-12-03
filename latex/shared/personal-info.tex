@@ -5,15 +5,15 @@
 % Available options: circle|rectangle,edge/noedge,left/right
 \providecommand{\includeProfilePhoto}{0}
 \providecommand{\personalQuote}{}
-\providecommand{\cvVariant}{ai}
 
 \ifnum\includeProfilePhoto=1\relax
   \photo[circle,noedge,right]{latex/profile.png}
 \fi
 \name{Nikita}{Reshetnik}
-\ifdefstring{\cvVariant}{dotnet}
-  {\position{Senior .NET \& AI Engineer}}
-  {\position{Senior AI Engineer}}
+\ifdefined\cvVariant\else
+  \errmessage{\string\cvVariant\space is not set: build a variant entry file such as latex/cv/cv-ai.tex}
+\fi
+\input{latex/variants/\cvVariant.tex}
 \address{Budapest, Hungary}
 
 \mobile{+38 (097) 337 13 37}
