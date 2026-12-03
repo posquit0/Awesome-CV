@@ -13,10 +13,8 @@
 <div align="center">
 
 <p align="center">
-<a href="https://github.com/grafanaKibana/LatexCV/releases/latest/download/resume-ai.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/resume--ai.pdf-Download.svg?variant=default&amp;size=sm&amp;font=geist&amp;mode=dark&amp;logo=ri%3AFaFilePdf&amp;color=93c9b3&amp;logoColor=0e100f&amp;valueColor=0e100f&amp;labelTextColor=0e100f&amp;gradient=93c9b3%2Ca3d2c1%2C110"><img alt="Download resume-ai.pdf" src="https://shieldcn.dev/badge/resume--ai.pdf-Download.svg?variant=default&amp;size=sm&amp;font=geist&amp;mode=light&amp;logo=ri%3AFaFilePdf&amp;color=366353&amp;logoColor=ffffff&amp;valueColor=ffffff&amp;labelTextColor=ffffff&amp;gradient=366353%2C3e6f5f%2C110"></picture></a>
-<a href="https://github.com/grafanaKibana/LatexCV/releases/latest/download/cv-ai.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/cv--ai.pdf-Download.svg?variant=outline&amp;size=sm&amp;font=geist&amp;mode=dark&amp;logo=ri%3AFaFilePdf&amp;color=93c9b3&amp;logoColor=93c9b3&amp;valueColor=fafafa&amp;labelTextColor=fafafa"><img alt="Download cv-ai.pdf" src="https://shieldcn.dev/badge/cv--ai.pdf-Download.svg?variant=outline&amp;size=sm&amp;font=geist&amp;mode=light&amp;logo=ri%3AFaFilePdf&amp;color=366353&amp;logoColor=366353&amp;valueColor=18181b&amp;labelTextColor=18181b"></picture></a>
-<a href="https://github.com/grafanaKibana/LatexCV/releases/latest/download/resume-dotnet.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/resume--dotnet.pdf-Download.svg?variant=default&amp;size=sm&amp;font=geist&amp;mode=dark&amp;logo=ri%3AFaFilePdf&amp;color=93c9b3&amp;logoColor=0e100f&amp;valueColor=0e100f&amp;labelTextColor=0e100f&amp;gradient=93c9b3%2Ca3d2c1%2C110"><img alt="Download resume-dotnet.pdf" src="https://shieldcn.dev/badge/resume--dotnet.pdf-Download.svg?variant=default&amp;size=sm&amp;font=geist&amp;mode=light&amp;logo=ri%3AFaFilePdf&amp;color=366353&amp;logoColor=ffffff&amp;valueColor=ffffff&amp;labelTextColor=ffffff&amp;gradient=366353%2C3e6f5f%2C110"></picture></a>
-<a href="https://github.com/grafanaKibana/LatexCV/releases/latest/download/cv-dotnet.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/cv--dotnet.pdf-Download.svg?variant=outline&amp;size=sm&amp;font=geist&amp;mode=dark&amp;logo=ri%3AFaFilePdf&amp;color=93c9b3&amp;logoColor=93c9b3&amp;valueColor=fafafa&amp;labelTextColor=fafafa"><img alt="Download cv-dotnet.pdf" src="https://shieldcn.dev/badge/cv--dotnet.pdf-Download.svg?variant=outline&amp;size=sm&amp;font=geist&amp;mode=light&amp;logo=ri%3AFaFilePdf&amp;color=366353&amp;logoColor=366353&amp;valueColor=18181b&amp;labelTextColor=18181b"></picture></a>
+<a href="https://github.com/grafanaKibana/LatexCV/releases/latest/download/resume.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/resume.pdf-Download.svg?variant=default&amp;size=sm&amp;font=geist&amp;mode=dark&amp;logo=ri%3AFaFilePdf&amp;color=93c9b3&amp;logoColor=0e100f&amp;valueColor=0e100f&amp;labelTextColor=0e100f&amp;gradient=93c9b3%2Ca3d2c1%2C110"><img alt="Download resume.pdf" src="https://shieldcn.dev/badge/resume.pdf-Download.svg?variant=default&amp;size=sm&amp;font=geist&amp;mode=light&amp;logo=ri%3AFaFilePdf&amp;color=366353&amp;logoColor=ffffff&amp;valueColor=ffffff&amp;labelTextColor=ffffff&amp;gradient=366353%2C3e6f5f%2C110"></picture></a>
+<a href="https://github.com/grafanaKibana/LatexCV/releases/latest/download/cv.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/cv.pdf-Download.svg?variant=outline&amp;size=sm&amp;font=geist&amp;mode=dark&amp;logo=ri%3AFaFilePdf&amp;color=93c9b3&amp;logoColor=93c9b3&amp;valueColor=fafafa&amp;labelTextColor=fafafa"><img alt="Download cv.pdf" src="https://shieldcn.dev/badge/cv.pdf-Download.svg?variant=outline&amp;size=sm&amp;font=geist&amp;mode=light&amp;logo=ri%3AFaFilePdf&amp;color=366353&amp;logoColor=366353&amp;valueColor=18181b&amp;labelTextColor=18181b"></picture></a>
 </p>
 
 <p align="center">
@@ -30,7 +28,7 @@
 
 This repository holds my personal **résumé**, **CV (Curriculum Vitae)** and **cover letter**. It is a fork of [posquit0/Awesome-CV](https://github.com/posquit0/Awesome-CV) — the original LaTeX template — customized for my own profile.
 
-The badges above link to the latest released résumé and CV. Pushes to `master` that change their LaTeX sources or shared assets publish a new [GitHub Release](https://github.com/grafanaKibana/LatexCV/releases/latest) with `resume-ai.pdf` and `cv-ai.pdf` (AI variant) and `resume-dotnet.pdf` and `cv-dotnet.pdf` (.NET & AI variant) attached. Cover letters are generated through the manual workflows below and are not included in releases.
+The badges above link to the latest released résumé and CV. Pushes to `master` that change their LaTeX sources or shared assets publish a new [GitHub Release](https://github.com/grafanaKibana/LatexCV/releases/latest) with `resume.pdf` and `cv.pdf` (AI variant) and `resume-dotnet.pdf` and `cv-dotnet.pdf` (.NET & AI variant) attached. Cover letters are generated through the manual workflows below and are not included in releases.
 
 ## How to Build Locally
 
@@ -54,9 +52,9 @@ On the first run, the script:
 
 The generated files are:
 
-- `compiled/cv-ai.pdf`
+- `compiled/cv.pdf`
 - `compiled/cv-dotnet.pdf`
-- `compiled/resume-ai.pdf`
+- `compiled/resume.pdf`
 - `compiled/resume-dotnet.pdf`
 - `compiled/coverletter.pdf`
 
