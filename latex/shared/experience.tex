@@ -28,12 +28,15 @@
     {Nov. 2024 – Mar. 2026} % Date(s)
     {
       \begin{cvitems} % Description(s) of tasks/responsibilities
-        \item {Pioneered AI adoption in a mature enterprise product by designing dedicated .NET AI services from proof of concept to production. Delivered LLM-powered extraction, classification, rewriting, entity matching, conversational AI, and similarity-based retrieval for a platform serving hundreds of thousands of corporate users.}
-        \item {Built production LLM evaluation from the ground up using hundreds of reviewed cases, a golden dataset, human-calibrated LLM judges, and prompt and model regression testing in Azure DevOps, improving key evaluation metrics by approximately 5--20\% across workflows.}
-        \item {Reduced inference costs by approximately 75\% and latency by approximately 20\% through model right-sizing, workload-based routing, and caching, with regression evaluations protecting output quality.}
-        \item {Provided technical and project coordination for a cross-functional team, guided AI architecture decisions, interviewed engineering candidates, and mentored QA specialists on testing non-deterministic AI functionality.}
-        \item {Modernized CI/CD pipelines, automated development and QA workflows, and built Grafana dashboards for AI infrastructure and database upgrades.}
-        \item {Led hands-on AI-driven development sessions for the project team and developers across the company, sharing practical GitHub Copilot and Cursor workflows.}
+        \item {Designed and delivered an LLM-powered ASP.NET Core service on Azure Kubernetes Service from proof of concept to production, bringing the first AI features to a legal-tech platform serving hundreds of thousands of corporate users.}
+        \item {Shipped LLM features on Azure OpenAI through Azure AI Foundry: structured extraction of entries from free text, classification, constrained rewriting with PII removal, and entity matching against Elasticsearch, using structured output and tool calling.}
+        \item {Built embedding-based prediction: a daily batch and incremental pipeline generates Azure OpenAI embeddings and publishes them through Kafka into OpenSearch, where filtered vector search returns the top three predictions with confidence scores.}
+        \item {Implemented a multi-agent rule-enforcement workflow in which a generator agent and a validator agent iterate in a correction loop and return span-level fix suggestions as structured output. Led the migration of all AI features from Semantic Kernel to Microsoft Agent Framework.}
+        \item {Built LLM evaluation from the ground up: a golden dataset of hundreds of reviewed cases, Accuracy and Macro/Micro F1 for classification, Hit@5 and MRR for retrieval, and human-calibrated LLM-as-a-Judge metrics for Correctness, Faithfulness, and Relevance. Every prompt or model change had to pass the pipeline in Azure DevOps before release, improving key metrics by approximately 5--20\% across workflows.}
+        \item {Lowered inference cost through model tiering, prompt and token reduction, caching, and batching, with regression evaluations protecting output quality on moves to smaller models.}
+        \item {Coordinated a new cross-functional AI team across QA, MLOps, Data Science, DevOps, and Product, guided AI architecture decisions, interviewed AI Engineer candidates, and mentored QA specialists on testing non-deterministic output.}
+        \item {Wrote Python data generation and migration scripts, and reviewed code and architecture for another team's Python chatbot built on LangChain and LangGraph.}
+        \item {Maintained Helm charts, migrated CI/CD from Jenkins to Azure DevOps Pipelines, built Grafana dashboards for AI feature metrics, and ran company-wide hands-on sessions on GitHub Copilot and Cursor workflows.}
       \end{cvitems}
     }
 
@@ -45,11 +48,9 @@
     {Dec. 2023 – Nov. 2024} % Date(s)
     {
       \begin{cvitems} % Description(s) of tasks/responsibilities
-        \item {Delivered end-to-end features and bug fixes across RESTful microservices, a monolithic application, plugin packages, and the desktop client.}
-        \item {Developed and optimized complex SQL queries for data retrieval, manipulation, and reporting. Collaborated with database engineers to refine query execution plans and improve database performance.}
-        \item {Reviewed code, promoted sound design, best practices, and proactively suggested legacy code refactors to improve maintainability and align with modern .NET standards.}
-        \item {Participated in Agile planning, daily stand-ups, and retrospectives, and led these activities on a rotating basis.}
-        \item {Worked with QA and DevOps on releases, resolving deployment issues and supporting smooth rollouts.}
+        \item {Delivered end-to-end C\#/.NET features across RESTful microservices, a monolithic application, plugin packages, and the desktop client.}
+        \item {Developed and optimized complex SQL queries for data retrieval and reporting, refining execution plans with database engineers to improve performance.}
+        \item {Reviewed code, proposed refactors that brought legacy code in line with modern .NET standards, and resolved deployment issues with QA and DevOps during releases.}
       \end{cvitems}
     }
 
@@ -58,49 +59,12 @@
     {Junior Software Engineer} % Job title
     {ELEKS} % Organization
     {Kyiv, Ukraine} % Location
-    {May 2022 – Dec. 2023} % Date(s)
+    {Sep. 2021 – Dec. 2023} % Date(s)
     {
       \begin{cvitems} % Description(s) of tasks/responsibilities
-        \item {Delivered features and bug fixes across RESTful microservices, a monolithic application, and plugin packages, integrating changes across system components.}
-        \item {Investigated and resolved client-specific support tickets requiring technical and domain knowledge.}
-        \item {Created and maintained developer wikis for environment setup, installation, and API documentation, and curated a shared SQL query library to support investigations and data generation.}
-      \end{cvitems}
-    }
-
-%---------------------------------------------------------
-  \cventry
-    {Trainee Software Engineer} % Job title
-    {ELEKS} % Organization
-    {Kyiv, Ukraine} % Location
-    {Dec. 2021 – May 2022} % Date(s)
-    {
-      \begin{cvitems} % Description(s) of tasks/responsibilities
-        \item {Delivered basic REST API changes and bug fixes under supervision, integrating them with other team components.}
-        \item {Collaborated with senior developers to adopt modern .NET practices and understand project architecture.}
-      \end{cvitems}
-    }
-
-%---------------------------------------------------------
-  \cventry
-    {Software Engineer Intern} % Job title
-    {ELEKS} % Organization
-    {Kyiv, Ukraine} % Location
-    {Sep. 2021 – Nov. 2021} % Date(s)
-    {
-      \begin{cvitems} % Description(s) of tasks/responsibilities
-        \item {Built and presented AutoHubAPI, an ASP.NET Web API pet project for practicing REST API development in a monolithic, multi-layer architecture; the presentation led to full-time employment.}
-      \end{cvitems}
-    }
-
-%---------------------------------------------------------
-  \cventry
-    {Software Engineer Intern} % Job title
-    {Sigma Software Group} % Organization
-    {Kyiv, Ukraine} % Location
-    {Mar. 2021 – Apr. 2021} % Date(s)
-    {
-      \begin{cvitems} % Description(s) of tasks/responsibilities
-        \item {Built a full-stack car rental application with a team of interns, implemented its responsive front end from Figma mockups, and achieved at least 80\% backend unit and integration test coverage.}
+        \item {Joined as an intern, then promoted to Trainee in Dec. 2021 and Junior Software Engineer in May 2022.}
+        \item {Delivered REST API features and bug fixes across microservices, a monolithic application, and plugin packages, and resolved client-specific support tickets requiring domain knowledge.}
+        \item {Created developer wikis for environment setup and API documentation, and curated a shared SQL query library for investigations and data generation.}
       \end{cvitems}
     }
 \end{cventries}
