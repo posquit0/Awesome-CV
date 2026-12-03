@@ -848,6 +848,7 @@
   \setbool{acvFirstProject}{true}%
   \begingroup
   \setlength{\parindent}{0pt}
+  \interlinepenalty=10000
   \setlength{\parskip}{0pt}
 }{%
   \acvEndSectionContent
