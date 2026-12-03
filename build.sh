@@ -66,7 +66,7 @@ if [ ! -f "$fontawesome/.ready" ]; then
 fi
 
 if [ "$#" -eq 0 ]; then
-  set -- latex/cv/cv.tex latex/resume/resume.tex latex/coverletter/coverletter.tex
+  set -- latex/cv/cv.tex latex/cv/cv-dotnet.tex latex/resume/resume.tex latex/resume/resume-dotnet.tex latex/coverletter/coverletter.tex
 fi
 
 for source in "$@"; do

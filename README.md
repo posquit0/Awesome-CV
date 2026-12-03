@@ -28,7 +28,7 @@
 
 This repository holds my personal **résumé**, **CV (Curriculum Vitae)** and **cover letter**. It is a fork of [posquit0/Awesome-CV](https://github.com/posquit0/Awesome-CV) — the original LaTeX template — customized for my own profile.
 
-The badges above link to the latest released résumé and CV. Pushes to `master` that change their LaTeX sources or shared assets publish a new [GitHub Release](https://github.com/grafanaKibana/LatexCV/releases/latest) with `resume.pdf` and `cv.pdf` attached. Cover letters are generated through the manual workflows below and are not included in releases.
+The badges above link to the latest released résumé and CV. Pushes to `master` that change their LaTeX sources or shared assets publish a new [GitHub Release](https://github.com/grafanaKibana/LatexCV/releases/latest) with `resume.pdf` and `cv.pdf` (AI variant) and `resume-dotnet.pdf` and `cv-dotnet.pdf` (.NET & AI variant) attached. Cover letters are generated through the manual workflows below and are not included in releases.
 
 ## How to Build Locally
 
@@ -53,7 +53,9 @@ On the first run, the script:
 The generated files are:
 
 - `compiled/cv.pdf`
+- `compiled/cv-dotnet.pdf`
 - `compiled/resume.pdf`
+- `compiled/resume-dotnet.pdf`
 - `compiled/coverletter.pdf`
 
 Later runs reuse `.build-cache/`; rerun `./build.sh` after changing the LaTeX sources.
@@ -128,7 +130,7 @@ python3 scripts/prepare-coverletter.py < letter.txt
 Releases are produced automatically by the [Compile PDFs workflow](https://github.com/grafanaKibana/LatexCV/actions/workflows/main.yml):
 
 1. On every push and pull request, only the CV and résumé are compiled and uploaded as workflow artifacts.
-2. On a push to `master` **that changes CV/résumé content or shared assets** (`latex/cv/`, `latex/resume/`, `latex/shared/`, `latex/profile.png` or `awesome-cv.cls`), those two PDFs are additionally attached to a new GitHub Release named JetBrains-style — `CVBuild <year>.<iteration>` (e.g. `CVBuild 2026.1`), where the iteration increments per release and resets each year. Cover-letter-only, docs-only or workflow-only changes do not cut a release.
+2. On a push to `master` **that changes CV/résumé content or shared assets** (`latex/cv/`, `latex/resume/`, `latex/shared/`, `latex/profile.png` or `awesome-cv.cls`), those four PDFs are additionally attached to a new GitHub Release named JetBrains-style — `CVBuild <year>.<iteration>` (e.g. `CVBuild 2026.1`), where the iteration increments per release and resets each year. Cover-letter-only, docs-only or workflow-only changes do not cut a release.
 
 ## Credit
 

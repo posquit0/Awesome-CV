@@ -7,17 +7,22 @@
 %-------------------------------------------------------------------------------
 %	CONTENT
 %-------------------------------------------------------------------------------
-\begin{cvskills}
-
-%---------------------------------------------------------
+\newcommand{\acvLlmSkillRows}{%
   \cvskill
     {LLM Engineering} % Category
     {AI Agents, Tool Calling, Multi-Agent Workflows, Structured Output, Retrieval-Augmented Generation, Embeddings, Vector Search, Prompt Engineering, LLM Evaluation, LLM-as-a-Judge} % Skills
-
-%---------------------------------------------------------
   \cvskill
     {AI Frameworks \& Platforms} % Category
     {Azure OpenAI, Azure AI Foundry, OpenAI API, Microsoft Agent Framework, Semantic Kernel, Microsoft.Extensions.AI, LangChain, Langfuse} % Skills
+}
+\ifdefstring{\cvVariant}{dotnet}
+  {\def\acvSkillRowsFirst{}\let\acvSkillRowsAfterCloud\acvLlmSkillRows}
+  {\let\acvSkillRowsFirst\acvLlmSkillRows\def\acvSkillRowsAfterCloud{}}
+
+\begin{cvskills}
+
+%---------------------------------------------------------
+  \acvSkillRowsFirst
 
 %---------------------------------------------------------
   \cvskill
@@ -40,6 +45,8 @@
     {Microsoft Azure, Azure Kubernetes Service, Amazon Web Services, Docker, Kubernetes, Helm, Argo CD, Azure DevOps, GitHub Actions, GitLab CI/CD, Jenkins} % Skills
 
 %---------------------------------------------------------
+  \acvSkillRowsAfterCloud
+
   \cvskill
     {Observability} % Category
     {Grafana, Prometheus, Kibana} % Skills
