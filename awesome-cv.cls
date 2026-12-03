@@ -735,7 +735,7 @@
   \sectionstyle{#1}
   \phantomsection
   \color{sectiondivider}\vhrulefill{0.9pt}\par\nobreak
-  \acvVerticalBoundary
+  \acvVerticalBoundary\nobreak
   \setbool{acvSectionContentStarted}{false}%
 }
 
