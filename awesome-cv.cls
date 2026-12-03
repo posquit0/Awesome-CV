@@ -514,11 +514,7 @@
 % Use to execute conditional statements by checking empty string
 \newcommand*{\ifempty}[3]{\ifthenelse{\isempty{#1}}{#2}{#3}}
 
-\newcommand{\faAlt}[3]{%
-  \BeginAccSupp{ActualText={#1}}%
-    \mbox{#2\acvHeaderIconSep#3}%
-  \EndAccSupp{}%
-}
+\newcommand{\faAlt}[3]{\mbox{#3}}
 
 %-------------------------------------------------------------------------------
 %                Commands for elements of CV structure
@@ -599,7 +595,7 @@
         {}%
         {%
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
-          \href{https://github.com/\@github}{\faAlt{GitHub: @\@github}{\faSquareGithub}{\@github}}%
+          \href{https://github.com/\@github}{\faAlt{GitHub: @\@github}{\faSquareGithub}{github.com/\@github}}%
         }%
       \ifthenelse{\isundefined{\@gitlab}}%
         {}%
@@ -623,7 +619,7 @@
         {}%
         {%
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
-          \href{https://www.linkedin.com/in/\@linkedin}{\faAlt{LinkedIn: /in/\@linkedin}{\faLinkedin}{\@linkedin}}%
+          \href{https://www.linkedin.com/in/\@linkedin}{\faAlt{LinkedIn: /in/\@linkedin}{\faLinkedin}{linkedin.com/in/\@linkedin}}%
         }%
       \ifthenelse{\isundefined{\@orcid}}%
         {}%
@@ -695,7 +691,7 @@
         {}%
         {%
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
-          \href{https://t.me/\@telegram}{\faAlt{Telegram: \@telegram}{\faTelegram}{\@telegram}}%
+          \href{https://t.me/\@telegram}{\faAlt{Telegram: \@telegram}{\faTelegram}{Telegram \@telegram}}%
         }%
       \ifthenelse{\isundefined{\@googlescholarid}}%
         {}%
