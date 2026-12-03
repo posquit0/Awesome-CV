@@ -823,19 +823,21 @@
 }
 
 % Define an environment for cvskill
+% Each row is one run of text, type then skills, so résumé parsers keep them together.
 \newenvironment{cvskills}{%
   \acvBeginSectionContent
-  \setlength\tabcolsep{1ex}
-  \setlength{\extrarowheight}{0pt}
-  \tabularx{\textwidth}{r>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}X}
+  \begingroup
+  \setlength{\parindent}{0pt}%
+  \setlength{\parskip}{0pt}%
+  \raggedright
 }{%
-  \endtabularx\acvEndSectionContent
+  \endgroup\acvEndSectionContent
 }
 
 % Define a line of cv information(skill)
 % Usage: \cvskill{<type>}{<skillset>}
 \newcommand*{\cvskill}[2]{%
-  \skilltypestyle{#1} & \leavevmode\skillsetstyle{#2} \\
+  \noindent\skilltypestyle{#1:}~\skillsetstyle{#2}\par
 }
 
 % Define an environment for project entries
