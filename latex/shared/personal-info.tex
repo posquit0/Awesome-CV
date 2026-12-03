@@ -5,15 +5,18 @@
 % Available options: circle|rectangle,edge/noedge,left/right
 \providecommand{\includeProfilePhoto}{0}
 \providecommand{\personalQuote}{}
+\providecommand{\cvVariant}{ai}
 
 \ifnum\includeProfilePhoto=1\relax
   \photo[circle,noedge,right]{latex/profile.png}
 \fi
 \name{Nikita}{Reshetnik}
-\position{Senior AI Engineer}
-\address{Europe}
+\ifdefstring{\cvVariant}{dotnet}
+  {\position{Senior .NET \& AI Engineer}}
+  {\position{Senior AI Engineer}}
+\address{Budapest, Hungary}
 
-\mobile{(+38) 068-752-1448}
+\mobile{+38 (097) 337 13 37}
 \email{reshetnik.nikita@gmail.com}
 %\dateofbirth{January 1st, 1970}
 \homepage{reshetnik.dev}

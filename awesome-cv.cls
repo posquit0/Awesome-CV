@@ -514,11 +514,7 @@
 % Use to execute conditional statements by checking empty string
 \newcommand*{\ifempty}[3]{\ifthenelse{\isempty{#1}}{#2}{#3}}
 
-\newcommand{\faAlt}[3]{%
-  \BeginAccSupp{ActualText={#1}}%
-    \mbox{#2\acvHeaderIconSep#3}%
-  \EndAccSupp{}%
-}
+\newcommand{\faAlt}[3]{\mbox{#3}}
 
 %-------------------------------------------------------------------------------
 %                Commands for elements of CV structure
@@ -599,7 +595,7 @@
         {}%
         {%
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
-          \href{https://github.com/\@github}{\faAlt{GitHub: @\@github}{\faSquareGithub}{\@github}}%
+          \href{https://github.com/\@github}{\faAlt{GitHub: @\@github}{\faSquareGithub}{github.com/\@github}}%
         }%
       \ifthenelse{\isundefined{\@gitlab}}%
         {}%
@@ -623,7 +619,7 @@
         {}%
         {%
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
-          \href{https://www.linkedin.com/in/\@linkedin}{\faAlt{LinkedIn: /in/\@linkedin}{\faLinkedin}{\@linkedin}}%
+          \href{https://www.linkedin.com/in/\@linkedin}{\faAlt{LinkedIn: /in/\@linkedin}{\faLinkedin}{linkedin.com/in/\@linkedin}}%
         }%
       \ifthenelse{\isundefined{\@orcid}}%
         {}%
@@ -695,7 +691,7 @@
         {}%
         {%
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
-          \href{https://t.me/\@telegram}{\faAlt{Telegram: \@telegram}{\faTelegram}{\@telegram}}%
+          \href{https://t.me/\@telegram}{\faAlt{Telegram: \@telegram}{\faTelegram}{Telegram \@telegram}}%
         }%
       \ifthenelse{\isundefined{\@googlescholarid}}%
         {}%
@@ -735,7 +731,7 @@
   \sectionstyle{#1}
   \phantomsection
   \color{sectiondivider}\vhrulefill{0.9pt}\par\nobreak
-  \acvVerticalBoundary
+  \acvVerticalBoundary\nobreak
   \setbool{acvSectionContentStarted}{false}%
 }
 
@@ -823,23 +819,25 @@
 % Define a line of cv information(honor, award or something else)
 % Usage: \cvhonor{<position>}{<title>}{<location>}{<date>}
 \newcommand*{\cvhonor}[4]{%
-  \honordatestyle{#4} & \honorpositionstyle{#1}\ifempty{#2}{}{,} \honortitlestyle{#2} & \makebox[\linewidth][r]{\honorlocationstyle{#3}} \\
+  \honordatestyle{#4} & \honorpositionstyle{#1}\ifempty{#2}{}{,} \honortitlestyle{#2} & \honorlocationstyle{\makebox[\linewidth][r]{#3}} \\
 }
 
 % Define an environment for cvskill
+% Each row is one run of text, type then skills, so résumé parsers keep them together.
 \newenvironment{cvskills}{%
   \acvBeginSectionContent
-  \setlength\tabcolsep{1ex}
-  \setlength{\extrarowheight}{0pt}
-  \tabularx{\textwidth}{r>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}X}
+  \begingroup
+  \setlength{\parindent}{0pt}%
+  \setlength{\parskip}{0pt}%
+  \raggedright
 }{%
-  \endtabularx\acvEndSectionContent
+  \endgroup\acvEndSectionContent
 }
 
 % Define a line of cv information(skill)
 % Usage: \cvskill{<type>}{<skillset>}
 \newcommand*{\cvskill}[2]{%
-  \skilltypestyle{#1} & \leavevmode\skillsetstyle{#2} \\
+  \noindent\skilltypestyle{#1:}~\skillsetstyle{#2}\par
 }
 
 % Define an environment for project entries
@@ -848,6 +846,7 @@
   \setbool{acvFirstProject}{true}%
   \begingroup
   \setlength{\parindent}{0pt}
+  \interlinepenalty=10000
   \setlength{\parskip}{0pt}
 }{%
   \acvEndSectionContent

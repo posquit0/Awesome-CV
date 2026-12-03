@@ -50,7 +50,7 @@ jobs:
         apt install --yes curl unzip
 
     - name: Compile
-      run: ./build.sh latex/cv/cv.tex latex/resume/resume.tex
+      run: ./build.sh latex/cv/cv.tex latex/cv/cv-dotnet.tex latex/resume/resume.tex latex/resume/resume-dotnet.tex
 
     - uses: actions/upload-artifact@v6
       with:
@@ -64,10 +64,22 @@ jobs:
 
     - uses: actions/upload-artifact@v6
       with:
+        name: cv-dotnet-pdf
+        path: compiled/cv-dotnet.pdf
+
+    - uses: actions/upload-artifact@v6
+      with:
+        name: resume-dotnet-pdf
+        path: compiled/resume-dotnet.pdf
+
+    - uses: actions/upload-artifact@v6
+      with:
         name: compiled
         path: |
           compiled/cv.pdf
           compiled/resume.pdf
+          compiled/cv-dotnet.pdf
+          compiled/resume-dotnet.pdf
         if-no-files-found: error
 
   release:
@@ -122,9 +134,12 @@ jobs:
 
           Download the latest documents:
 
-          | Document | Résumé | CV |
+          | Variant | Résumé | CV |
           | --- | --- | --- |
-          | Download | [resume.pdf](https://github.com/${{ github.repository }}/releases/latest/download/resume.pdf) | [cv.pdf](https://github.com/${{ github.repository }}/releases/latest/download/cv.pdf) |
+          | AI | [resume.pdf](https://github.com/${{ github.repository }}/releases/latest/download/resume.pdf) | [cv.pdf](https://github.com/${{ github.repository }}/releases/latest/download/cv.pdf) |
+          | .NET & AI | [resume-dotnet.pdf](https://github.com/${{ github.repository }}/releases/latest/download/resume-dotnet.pdf) | [cv-dotnet.pdf](https://github.com/${{ github.repository }}/releases/latest/download/cv-dotnet.pdf) |
         files: |
           release-files/cv.pdf
           release-files/resume.pdf
+          release-files/cv-dotnet.pdf
+          release-files/resume-dotnet.pdf

@@ -7,12 +7,22 @@
 %-------------------------------------------------------------------------------
 %	CONTENT
 %-------------------------------------------------------------------------------
+\newcommand{\acvLlmSkillRows}{%
+  \cvskill
+    {LLM Engineering} % Category
+    {AI Agents, Tool Calling, Multi-Agent Workflows, Structured Output, Retrieval-Augmented Generation, Embeddings, Vector Search, Prompt Engineering, LLM Evaluation, LLM-as-a-Judge} % Skills
+  \cvskill
+    {AI Frameworks \& Platforms} % Category
+    {Azure OpenAI, Azure AI Foundry, OpenAI API, Microsoft Agent Framework, Semantic Kernel, Microsoft.Extensions.AI, LangChain, Langfuse} % Skills
+}
+\ifdefstring{\cvVariant}{dotnet}
+  {\def\acvSkillRowsFirst{}\let\acvSkillRowsAfterCloud\acvLlmSkillRows}
+  {\let\acvSkillRowsFirst\acvLlmSkillRows\def\acvSkillRowsAfterCloud{}}
+
 \begin{cvskills}
 
 %---------------------------------------------------------
-  \cvskill
-    {AI / Machine Learning} % Category
-    {Microsoft Agent Framework, Semantic Kernel, Microsoft.Extensions.AI, Large Language Models, LLM Evaluation, Retrieval-Augmented Generation, Azure AI Foundry, Langfuse} % Skills
+  \acvSkillRowsFirst
 
 %---------------------------------------------------------
   \cvskill
@@ -22,27 +32,29 @@
 %---------------------------------------------------------
   \cvskill
     {Backend} % Category
-    {.NET, ASP.NET Web API, Entity Framework, REST API} % Skills
+    {.NET, ASP.NET Core, REST API, Microservices, Entity Framework, Kafka, xUnit} % Skills
 
 %---------------------------------------------------------
   \cvskill
-    {Data} % Category
-    {Microsoft SQL Server, PostgreSQL, Elasticsearch, MongoDB, Kafka} % Skills
+    {Data \& Search} % Category
+    {OpenSearch, Elasticsearch, MongoDB Atlas Vector Search, PostgreSQL, Microsoft SQL Server} % Skills
 
 %---------------------------------------------------------
   \cvskill
     {Cloud \& DevOps} % Category
-    {Microsoft Azure, Amazon Web Services, Vercel, Docker, Kubernetes, Argo CD, Jenkins} % Skills
+    {Microsoft Azure, Azure Kubernetes Service, Amazon Web Services, Docker, Kubernetes, Helm, Argo CD, Azure DevOps, GitHub Actions, GitLab CI/CD, Jenkins} % Skills
+
+%---------------------------------------------------------
+  \acvSkillRowsAfterCloud
+
+  \cvskill
+    {Observability} % Category
+    {Grafana, Prometheus, Kibana} % Skills
 
 %---------------------------------------------------------
   \cvskill
-    {Observability \& CI/CD} % Category
-    {Grafana, Prometheus, Kibana, Azure DevOps, GitHub Actions, GitLab CI/CD} % Skills
-
-%---------------------------------------------------------
-  \cvskill
-    {AI Development Tools} % Category
-    {Claude Code, Claude Design, Codex, OpenCode, Pi, Cursor, CodeRabbit, GitHub Copilot} % Skills
+    {AI-Assisted Development} % Category
+    {Claude Code, Codex, OpenCode, Pi, Cursor, CodeRabbit, GitHub Copilot} % Skills
 
 %---------------------------------------------------------
   \cvskill
