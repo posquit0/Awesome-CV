@@ -28,15 +28,15 @@
     {Nov. 2024 – Mar. 2026} % Date(s)
     {
       \begin{cvitems} % Description(s) of tasks/responsibilities
-        \item {Designed and delivered an LLM-powered ASP.NET Core service on Azure Kubernetes Service from proof of concept to production, bringing the first AI features to a legal-tech platform serving hundreds of thousands of corporate users.}
+        \item {Designed and delivered an LLM-powered ASP.NET Core service on Azure Kubernetes Service, from proof of concept to production: the first AI features on a legal-tech platform serving hundreds of thousands of corporate users.}
         \item {Shipped LLM features on Azure OpenAI through Azure AI Foundry: structured extraction of entries from free text, classification, constrained rewriting with PII removal, and entity matching against Elasticsearch, using structured output and tool calling.}
-        \item {Built embedding-based prediction: a daily batch and incremental pipeline generates Azure OpenAI embeddings and publishes them through Kafka into OpenSearch, where filtered vector search returns the top three predictions with confidence scores.}
+        \item {Built embedding-based prediction: a daily incremental batch pipeline generates Azure OpenAI embeddings and publishes them through Kafka into OpenSearch, where filtered vector search returns the top three predictions with confidence scores.}
         \item {Implemented a multi-agent rule-enforcement workflow in which a generator agent and a validator agent iterate in a correction loop and return span-level fix suggestions as structured output. Led the migration of all AI features from Semantic Kernel to Microsoft Agent Framework.}
-        \item {Built LLM evaluation from the ground up: a golden dataset of hundreds of reviewed cases, Accuracy and Macro/Micro F1 for classification, Hit@5 and MRR for retrieval, and human-calibrated LLM-as-a-Judge metrics for Correctness, Faithfulness, and Relevance. Every prompt or model change had to pass the pipeline in Azure DevOps before release, improving key metrics by approximately 5--20\% across workflows.}
-        \item {Lowered inference cost through model tiering, prompt and token reduction, caching, and batching, with regression evaluations protecting output quality on moves to smaller models.}
+        \item {Built LLM evaluation from the ground up: a golden dataset of hundreds of reviewed cases, Accuracy and Macro/Micro F1 for classification, Hit@5 and MRR for retrieval, and human-calibrated LLM-as-a-Judge metrics for Correctness, Faithfulness, and Relevance. Every prompt or model change had to pass the pipeline in Azure DevOps before release. Iterating prompts and models against it improved these metrics by approximately 5--20\% across workflows.}
+        \item {Lowered inference cost through model tiering, prompt and token reduction, caching, and batching, with individual changes saving 10--50\%. Regression evaluations guarded output quality when switching to smaller models.}
         \item {Coordinated a new cross-functional AI team across QA, MLOps, Data Science, DevOps, and Product, guided AI architecture decisions, interviewed AI Engineer candidates, and mentored QA specialists on testing non-deterministic output.}
-        \item {Co-designed a partner team's Python chatbot built on LangChain and LangGraph: shaped its architecture, developed the API endpoints it integrates with, reviewed its code, and contributed changes to its codebase and infrastructure configuration. Also wrote Python data generation and migration scripts.}
-        \item {Maintained Helm charts, migrated CI/CD from Jenkins to Azure DevOps Pipelines, built Grafana dashboards for AI feature metrics, and ran company-wide hands-on sessions on GitHub Copilot and Cursor workflows.}
+        \item {Co-designed the architecture of a Python chatbot on LangChain and LangGraph, built the API endpoints it integrates with, reviewed its code, and contributed to its codebase and infrastructure configuration.}
+        \item {Maintained Helm charts, migrated CI/CD from Jenkins to Azure DevOps Pipelines, built Grafana dashboards for AI feature metrics, wrote Python scripts for data generation and migration, and ran company-wide hands-on sessions on GitHub Copilot and Cursor workflows.}
       \end{cvitems}
     }
 
@@ -49,7 +49,7 @@
     {
       \begin{cvitems} % Description(s) of tasks/responsibilities
         \item {Delivered end-to-end C\#/.NET features across RESTful microservices, a monolithic application, plugin packages, and the desktop client.}
-        \item {Developed and optimized complex SQL queries for data retrieval and reporting, refining execution plans with database engineers to improve performance.}
+        \item {Developed and optimized SQL queries for data retrieval and reporting, and refined their execution plans with database engineers to improve performance.}
         \item {Reviewed code, proposed refactors that brought legacy code in line with modern .NET standards, and resolved deployment issues with QA and DevOps during releases.}
       \end{cvitems}
     }
