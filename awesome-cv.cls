@@ -111,6 +111,27 @@
   FontFace={l}{n}{Font=* Light},
   FontFace={l}{it}{Font=* Light Italic},
 ]
+% Copy a hyphen as "-" and not as a soft hyphen (U+00AD). Source Sans 3 draws
+% U+002D, U+00AD, U+2010 and U+2011 with one glyph, and in HarfBuzz mode the
+% wrong one of them can end up in the text layer (#137).
+\directlua{
+  luatexbase.add_to_callback("finish_pdffile", function()
+    for id, data in font.each() do
+      local shared = data.hb and data.hb.shared
+      local gid = shared and shared.font:get_nominal_glyph(0x2D)
+      if gid and shared.glyphs[gid].used then
+        local changed = {}
+        for code, character in next, data.characters do
+          if character.index == gid then
+            character.tounicode = "002D"
+            changed[code] = character
+          end
+        end
+        font.addcharacters(id, { characters = changed })
+      end
+    end
+  end, "awesome-cv.hyphen")
+}
 % Needed for the photo ID
 \RequirePackage[skins]{tcolorbox}
 % Needed to deal a paragraphs

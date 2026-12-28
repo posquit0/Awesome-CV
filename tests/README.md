@@ -18,6 +18,7 @@ The test command builds all examples and three focused fixtures, then checks:
   embedded fonts, and absence of Type 3 fonts.
 - Empty and short section headings, spaces, accents, ligatures, and the bold
   heading face (regression coverage for #529).
+- Hyphens that copy as `-` and not as soft hyphens (regression coverage for #137).
 - Exact homepage, email, and GitHub URI annotations; optional honor punctuation.
 - Consistent distance from the role to the first bullet in one- and two-item
   entries (regression coverage for #532).
