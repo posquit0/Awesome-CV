@@ -51,6 +51,8 @@ for name, (path, pages) in documents.items():
                 check(bool(page.get_text().strip()), f"{label}: empty text layer")
                 check("\ufffd" not in page.get_text(),
                       f"{label}: replacement character in text layer")
+                check("\u00ad" not in page.get_text(),
+                      f"{label}: soft hyphen in place of a hyphen in text layer")
                 for font in page.get_fonts(full=True):
                     xref, _, kind, base_name = font[:4]
                     font_names.add(base_name)
