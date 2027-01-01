@@ -32,6 +32,7 @@ documents = {
     "sections": (Path("build/tests/sections.pdf"), 1),
     "header": (Path("build/tests/header.pdf"), 1),
     "spacing": (Path("build/tests/spacing.pdf"), 1),
+    "cjk": (Path("build/tests/cjk.pdf"), 1),
 }
 
 for name, (path, pages) in documents.items():
@@ -99,12 +100,34 @@ for name, (path, pages) in documents.items():
                 two_gap = top("ItemTwoA") - top("RoleTwo")
                 check(0 < one_gap < 20 and abs(one_gap - two_gap) < 1,
                       f"{name}: unequal first-item gaps: {one_gap:.2f}, {two_gap:.2f} pt")
+            elif name == "cjk":
+                compact = "".join(text.split())
+                for phrase in (
+                    "张三",
+                    "高级软件工程师",
+                    "这是一段用于验证中文自动换行的连续文本不会越过页面边界而会按照文本宽度分成多行并保持全部字符可被提取",
+                    "宋体中文同样需要正常显示并按照页面宽度自动换行",
+                    "第1页",
+                ):
+                    check(phrase in compact, f"{name}: text extraction lost {phrase!r}")
+                check(any("FandolSong" in font for font in font_names),
+                      f"{name}: Fandol Song is missing")
+                check(any("FandolHei" in font for font in font_names),
+                      f"{name}: Fandol Hei is missing")
 
             log = path.with_suffix(".log").read_text()
             for pattern in (r"Missing character:", r"LaTeX Font Warning:",
                             r"Package fontspec Warning:"):
                 check(not re.search(pattern, log), f"{name}: {pattern} in compiler log")
             warnings = re.findall(r"(?:Over|Under)full \\[hv]box[^\n]*", log)
+            if name == "cjk":
+                # The header already has a known 1.46pt overfull box; a long
+                # unbroken Chinese paragraph instead overflows by hundreds of pt.
+                overfull = [float(width) for width in
+                            re.findall(r"Overfull \\hbox \(([0-9.]+)pt too wide\)", log)
+                            if float(width) > 2]
+                check(not overfull,
+                      f"{name}: Chinese text produced an overfull horizontal box: {overfull}")
             report.append({"document": name, "pages": doc.page_count,
                            "fonts": sorted(font_names), "box_warnings": warnings})
     except (OSError, RuntimeError, ValueError) as error:

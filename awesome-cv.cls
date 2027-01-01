@@ -43,6 +43,10 @@
 % Options for draft or final
 \DeclareOption{draft}{\setlength\overfullrule{5pt}}
 \DeclareOption{final}{\setlength\overfullrule{0pt}}
+% Enable Chinese glyph selection and line breaking with LuaTeX-ja
+\newif\if@awesomecv@cjk
+\@awesomecv@cjkfalse
+\DeclareOption{cjk}{\@awesomecv@cjktrue}
 % Inherit options of article
 \DeclareOption*{%
   \PassOptionsToClass{\CurrentOption}{article}
@@ -111,6 +115,34 @@
   FontFace={l}{n}{Font=* Light},
   FontFace={l}{it}{Font=* Light Italic},
 ]
+% Optional Chinese line breaking and font setup. LuaTeX-ja uses its node
+% renderer for CJK glyphs; Latin text continues to use the HarfBuzz fonts above.
+\if@awesomecv@cjk
+  \RequirePackage[match]{luatexja-fontspec}
+  % LuaTeX-ja uses \x as a temporary loader macro; release it before \x is
+  % defined below as Awesome-CV's X (Twitter) profile command.
+  \let\x\@undefined
+  \defaultjfontfeatures{Renderer=Node}
+  \setmainjfont{FandolSong-Regular}[
+    Extension=.otf,
+    UprightFont=*,
+    ItalicFont=*,
+    BoldFont=FandolSong-Bold,
+    BoldItalicFont=FandolSong-Bold,
+    FontFace={l}{n}{Font=FandolSong-Regular},
+    FontFace={l}{it}{Font=FandolSong-Regular},
+  ]
+  \setsansjfont{FandolHei-Regular}[
+    Extension=.otf,
+    UprightFont=*,
+    ItalicFont=*,
+    BoldFont=FandolHei-Bold,
+    BoldItalicFont=FandolHei-Bold,
+    FontFace={l}{n}{Font=FandolHei-Regular},
+    FontFace={l}{it}{Font=FandolHei-Regular},
+  ]
+  \setmonojfont{FandolFang-Regular}[Extension=.otf]
+\fi
 % Needed for the photo ID
 \RequirePackage[skins]{tcolorbox}
 % Needed to deal a paragraphs
@@ -192,6 +224,12 @@
 %-------------------------------------------------------------------------------
 \newcommand*{\headerfont}{\roboto\selectfont}
 \newcommand*{\headerfontlight}{\roboto\fontseries{l}\selectfont}
+\if@awesomecv@cjk
+  % Custom Latin families do not switch the CJK family through luatexja's
+  % match option, so select sans (Hei) explicitly for the header.
+  \renewcommand*{\headerfont}{\sffamily\roboto\selectfont}
+  \renewcommand*{\headerfontlight}{\sffamily\roboto\fontseries{l}\selectfont}
+\fi
 \newcommand*{\footerfont}{\sffamily}
 \newcommand*{\bodyfont}{\sffamily}
 \newcommand*{\bodyfontlight}{\sffamily\fontseries{l}\selectfont}
@@ -691,7 +729,7 @@
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
           \@extrainfo%
         }%
-    } \\[\acvHeaderAfterSocialSkip]%
+    } \leavevmode\\[\acvHeaderAfterSocialSkip]%
     \ifthenelse{\isundefined{\@quote}}%
       {}%
       {\headerquotestyle{\@quote\\}\vspace{\acvHeaderAfterQuoteSkip}}%
