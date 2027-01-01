@@ -12,7 +12,7 @@ For a native TeX installation, install Python 3 and
 `make test`. `PYTHON` and `LATEXMK` can be overridden with Make variables.
 Use Docker when comparing results with CI.
 
-The test command builds all examples and three focused fixtures, then checks:
+The test command builds all examples and four focused fixtures, then checks:
 
 - Expected page counts, A4/US Letter dimensions, readable text on every page,
   embedded fonts, and absence of Type 3 fonts.
@@ -21,6 +21,8 @@ The test command builds all examples and three focused fixtures, then checks:
 - Exact homepage, email, and GitHub URI annotations; optional honor punctuation.
 - Consistent distance from the role to the first bullet in one- and two-item
   entries (regression coverage for #532).
+- Optional Chinese CJK typesetting: extracted text, embedded Chinese fonts, and
+  absence of horizontal overflow for continuous Chinese paragraphs.
 - Missing characters and font substitution warnings in compiler logs.
 
 `build/quality/` contains a JSON report and opaque PNGs of every page for visual

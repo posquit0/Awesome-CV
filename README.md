@@ -107,6 +107,26 @@ The shared [latexmkrc](latexmkrc) selects LuaLaTeX, enables SyncTeX, stops on co
 
 Use `make clean` (or `latexmk -c`) to remove the examples' auxiliary files while keeping their PDFs. Use `make distclean` (or `latexmk -C`) to remove the generated example PDFs as well. To clean a custom document, pass its filename, for example `latexmk -C your-cv.tex`.
 
+#### Chinese text
+
+Chinese text is opt-in. Add the `cjk` class option to load `luatexja-fontspec` and enable CJK line breaking:
+
+```latex
+\documentclass[11pt,a4paper,cjk]{awesome-cv}
+```
+
+The option configures the Fandol Song, Fandol Hei, and Fandol Fang fonts for the serif, sans-serif, and monospaced CJK families. These fonts and `luatexja-fontspec` are included in a full TeX Live installation. The default English configuration is unchanged when `cjk` is omitted.
+
+To use other installed fonts, redefine the CJK families in your preamble:
+
+```latex
+\setmainjfont{Noto Serif CJK SC}
+\setsansjfont{Noto Sans CJK SC}
+\setmonojfont{Noto Sans Mono CJK SC}
+```
+
+CJK text uses LuaTeX-ja's node renderer while the existing Latin and icon fonts continue to use HarfBuzz.
+
 #### Docker
 
 From the repository root, build the environment and compile:
